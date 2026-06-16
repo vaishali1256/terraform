@@ -10,36 +10,28 @@ variable "location" {
 
 variable "vnet_name" {
   description = "The name of the virtual network to create."
-  type        = string
-  default     = "terraformvnet"
-}
-
-variable "vnet_address_space" {
-  description = "The address space of the virtual network."
-  type        = list(string)
-  default     = ["10.0.0.0/16"]
+  default     = [
+    {
+      name = "vnet1"
+      address_space = ["10.0.0.0/16"]
+    },
+    {
+      name = "vnet2"
+      address_space = ["10.1.0.0/16"]
+    }
+  ]
 }
 
 variable "subnet_name" {
   description = "The name of the subnet to create."
-  type        = string
-  default     = "subnet"
-}
-
-variable "subnet_address_prefixes" {
-  description = "The address prefixes of the subnet."
-  type        = list(string)
-  default     = ["10.0.0.0/20"]
-}
-
-variable "network_security_group_name" {
-  description = "The name of the network security group to create."
-  type        = string
-  default     = "myNSG"
-}
-
-variable "nat_gateway_name" {
-  description = "The name of the NAT gateway to create."
-  type        = string
-  default     = "natGateway"
+  default     = [
+    {
+      name = "subnet1"
+      address_space = ["10.0.0.0/24"]
+    },
+    {
+      name = "subnet2"
+      address_space = ["10.1.0.0/24"]
+    }
+  ]
 }
